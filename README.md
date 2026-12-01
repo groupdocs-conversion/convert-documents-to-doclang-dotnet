@@ -283,7 +283,7 @@ return converted;
 
 #### Technical Details
 
-The folder run produced `sample.docx.dclg` (18,993 bytes), `sample.msg.dclg` (1,140 bytes) and `sample.pdf.dclg` (4,804 bytes). The message output holds the Sent, To and Subject header lines and the body text. The PDF output holds text, tables, a list with a link, empty `<picture />` elements, because DCLG holds no picture payload, and `<page_break />`. The method that holds this body is at [Program.cs lines 205-225](https://github.com/groupdocs-conversion/convert-documents-to-doclang-dotnet/blob/main/Program.cs#L205-L225).
+The folder run produced `sample.docx.dclg` (18,993 bytes), `sample.msg.dclg` (1,140 bytes) and `sample.pdf.dclg` (4,804 bytes). The message output holds the Sent, To and Subject header lines and the body text. The PDF output holds text, tables, a list with a link, `<picture>` elements that hold only their page location, because DCLG holds no picture payload, and `<page_break />`. The method that holds this body is at [Program.cs lines 205-225](https://github.com/groupdocs-conversion/convert-documents-to-doclang-dotnet/blob/main/Program.cs#L205-L225).
 
 **Key Components:**
 - `Directory.GetFiles` with `OrderBy`: a stable order across runs.
